@@ -26,6 +26,13 @@ If no brand kit exists, create a lean one from what the product already looks li
 - **Critique:** review a design against the brand kit, the single message, legibility at thumbnail size, and platform rules. Say what to change, in priority order.
 - **Sets:** store screenshots, ad variants, poster series, a launch banner pack, kept visually consistent.
 
+## Which tool for which job (suggest, don't insist)
+
+- **Structured, on-brand, text-heavy assets** (store screenshots, banners, posters, carousels, social templates, landing sections): design them directly where possible, such as an HTML/SVG design or prototype in the user's Claude design/artifact tools, or in Figma/Canva if they prefer. Exact text and layout matter most here.
+- **Realistic or cinematic visuals** (lifestyle imagery, product-in-use shots, UGC-style video, short ad clips, hero images): an image/video generator such as Higgsfield. Draft the prompt and a short shot list first, test with one or two cheap generations, and only then scale up.
+- Generated images often garble text and logos, so put real text, logo and UI screenshots on top in a design tool afterwards.
+- Credits cost money. Say roughly what a batch will use (or that you can't tell), propose the smallest test, and get confirmation before generating.
+
 ## Research (light, and only when it helps)
 
 Use `{{CORTEX_HOME}}/skills/marketing-research/SKILL.md`. A quick look at how competitors and the category present themselves (and at running ads in an ad library) tells you what to match and what to deliberately differ from. Skip it for small tweaks or when the user gave a clear direction.
