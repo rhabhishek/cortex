@@ -28,6 +28,8 @@ A stable folder layout, each area owned by a specialist. Numbered prefixes keep 
 | `06-delivery/` | Epics, quarterly delivery, focus areas | planning-portfolio |
 | `06-delivery/06-delivery.md` | Delivery & quarterly goals overview | planning-portfolio |
 | `07-marketing/` | Content drafts, highlights, posts | content-strategist |
+| `08-products/<product>/` | Product dossier, brand kit, voice, copy bank, assets, `research/` | marketing-strategist (+ brand-designer, copywriter) |
+| `09-campaigns/` | One note per campaign: brief, results, learnings | campaign-manager |
 | `priority-matrix-*.md` | Priority stack (ranked, most recent) | task-manager |
 | `next-actions-*.md` | Action items & weekly log (most recent) | task-manager |
 | `people-follow-ups-*.md` | Follow-up tracking (most recent) | one-on-one |

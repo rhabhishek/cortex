@@ -16,6 +16,10 @@ Before context loading or delegation, Cortex classifies **answer**, **advice**, 
 | `one-on-one` | 1:1 prep, growth/performance, team/report health | 1:1s, people topics, feedback | standard |
 | `initiative-tracker` | POCs/initiatives, decisions, stakeholder maps | initiative status, cross-team work | standard |
 | `content-strategist` | Highlights, exec briefs, demos, posts | status comms, visibility, storytelling | standard |
+| `marketing-strategist` | Positioning, channels, launch plans, market research | promoting your own apps/tools | reasoning |
+| `brand-designer` | Brand kit, creative briefs, design prompts, critique | banners, posters, ads, store assets | standard |
+| `copywriter` | Headlines, ads, listings, landing pages, copy bank | marketing copy | standard |
+| `campaign-manager` | Campaign briefs, setup checklists, experiments, reviews | ads, promotions, results | standard |
 
 ## Sibling: Forge (code delivery)
 
@@ -25,7 +29,7 @@ The Cortex-to-Forge handoff carries Intent, Goal, Anchor, Constraints / non-goal
 
 ## Personas (role presets)
 
-**Every persona enables all 8 agents.** The differentiator is the **role-lens** (in `config.md`) plus vocabulary and what `cortex` leads with — not which agents are installed. Everyone gets `one-on-one`, because everyone has 1:1s (running them and/or attending their own). Prompts and skills are universal too.
+**Every persona enables all 12 agents.** The differentiator is the **role-lens** (in `config.md`) plus vocabulary and what `cortex` leads with — not which agents are installed. Everyone gets `one-on-one`, because everyone has 1:1s (running them and/or attending their own). Prompts and skills are universal too.
 
 | Persona id | Role | Lens leads with |
 | ---------- | ---- | --------------- |

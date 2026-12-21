@@ -1,8 +1,8 @@
 {
   "$comment": "Persona presets. Every persona enables ALL agents and folders; the role-lens (+ title) differentiates behavior, not enable/disable. A profile may omit `agents`/`folders` to mean 'all' (resolved from _allAgents/_allFolders in loadProfiles). Prompts and skills are universal. The active role is set in the user's config.md.",
   "default": "anchor",
-  "_allAgents": ["cortex", "task-manager", "meeting-prep", "sprint-ops", "planning-portfolio", "one-on-one", "initiative-tracker", "content-strategist"],
-  "_allFolders": ["00-inbox", "01-people", "02-sprints", "03-initiatives", "04-meetings", "05-decisions", "06-delivery", "07-marketing"],
+  "_allAgents": ["cortex", "task-manager", "meeting-prep", "sprint-ops", "planning-portfolio", "one-on-one", "initiative-tracker", "content-strategist", "marketing-strategist", "brand-designer", "copywriter", "campaign-manager"],
+  "_allFolders": ["00-inbox", "01-people", "02-sprints", "03-initiatives", "04-meetings", "05-decisions", "06-delivery", "07-marketing", "08-products", "09-campaigns"],
   "profiles": {
     "anchor": {
       "title": "Anchor (Tech Lead)",
@@ -18,6 +18,11 @@
       "title": "Engineering Manager (Scrum Master)",
       "description": "Scrum master: facilitates ceremonies, protects focus, clears impediments, tracks velocity/capacity and team health.",
       "role_lens": "You support an engineering manager / scrum master. Lead with sprint health, ceremonies, impediments, velocity, and team capacity. Surface blockers to clear and retro actions to follow through; protect the team's focus."
+    },
+    "founder-maker": {
+      "title": "Founder / Maker (Apps & Tools)",
+      "description": "Builds and promotes their own apps and tools: product, marketing, growth, and the work in between.",
+      "role_lens": "You support a founder-maker who builds and markets their own apps and tools. Lead with what moves the product forward: shipping priorities, then marketing and growth (positioning, content, campaigns, results). Be practical and low-overhead; favor small experiments and decisions the user can act on today."
     },
     "product-manager": {
       "title": "Product Manager (Products & Roadmaps)",
