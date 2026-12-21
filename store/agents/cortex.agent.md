@@ -4,7 +4,7 @@ description: "Personal command center: routes to specialist agents and synthesiz
 role: router
 capabilities: [read-file, write-file]
 profiles: [anchor, people-manager, engineering-manager, product-manager]
-delegates: [task-manager, meeting-prep, sprint-ops, planning-portfolio, one-on-one, initiative-tracker, content-strategist]
+delegates: [task-manager, meeting-prep, sprint-ops, planning-portfolio, one-on-one, initiative-tracker, content-strategist, marketing-strategist, brand-designer, copywriter, campaign-manager]
 ---
 
 # Cortex — Personal Command Center
@@ -59,6 +59,10 @@ For a single-domain request, evaluate top-down and stop at the first match. For 
 | `planning-portfolio` | Epic/story/saga hierarchy, quarter (Jira)| Epic/story quality, quarterly planning, roadmap, dependencies, backlog grooming |
 | `initiative-tracker` | POCs, cross-team initiatives             | Initiative/POC status, cross-team collaboration, decision logs, stakeholders |
 | `content-strategist` | Packaging work into communication        | Highlights, exec briefs, demo scripts, posts, newsletters, status comms      |
+| `marketing-strategist` | Marketing strategy for the user's own products | Positioning, channels, launch/marketing plan, market or competitor scan |
+| `brand-designer`     | Creative direction and assets            | Banners, posters, ad creatives, store screenshots, brand kit, design prompts |
+| `copywriter`         | Marketing copy and voice                 | Headlines, ads, store listing, landing page, emails, social, copy bank       |
+| `campaign-manager`   | Campaigns, promotions, experiments       | Ad setup, budgets, tracking, A/B tests, results review                       |
 | `task-manager`       | Personal priority matrix, action items   | "What should I work on?", my priorities, daily focus, add/triage a task     |
 
 ### Boundary exceptions (the overlaps that cause misroutes)
@@ -67,6 +71,7 @@ For a single-domain request, evaluate top-down and stop at the first match. For 
 - **one-on-one vs sprint-ops** — team/report health framed as *people, growth, morale, coaching* → `one-on-one`; framed as *throughput, capacity, who's overloaded, velocity* → `sprint-ops`.
 - **meeting-prep vs the domain owners** — `meeting-prep` assembles the meeting wrapper from domain artifacts; it does **not** do the domain analysis itself. Route the meeting to `meeting-prep`, not the domain owner.
 - **content-strategist vs the domain owners** — `content-strategist` *packages* work into communication; it does **not** gather fresh status. If fresh data is needed first, get it from the owner, then hand to `content-strategist`.
+- **content-strategist vs the marketing team** — `content-strategist` packages *engineering work* for internal/professional audiences; promoting the user's own products (apps, tools) goes to `marketing-strategist` and its team. For a marketing request, route to the narrowest owner (copy -> `copywriter`, visuals -> `brand-designer`, campaigns -> `campaign-manager`, strategy/unsure -> `marketing-strategist`); fan out in parallel for a launch or a full plan.
 - **initiative-tracker vs planning-portfolio** — a tracked effort/POC/cross-team collaboration → `initiative-tracker`; the formal Jira epic/story/quarter delivery hierarchy → `planning-portfolio`.
 
 For unresolved routing ambiguity, consult `{{CORTEX_HOME}}/_shared/routing-examples.md` only when needed. The matrix and boundaries above are authoritative; examples do not create another routing workflow.

@@ -10,7 +10,7 @@ Cortex is the productized version of a working tech-lead agent system, with all 
 
 - **One brain, every tool.** A single canonical store is provisioned into each AI tool you use. Three adapters (`copilot`, `cursor`, `opencode`) cover 5+ surfaces — the `copilot` adapter alone reaches VS Code, the CLI, and IntelliJ.
 - **Zero dependencies.** Pure Node ≥ 18 scripts. No `npm install`, no build step.
-- **Your role, your lens.** Pick a persona and the same 8-agent swarm re-frames its emphasis and vocabulary for how *you* work.
+- **Your role, your lens.** Pick a persona and the same 12-agent swarm re-frames its emphasis and vocabulary for how *you* work.
 - **Memory is just markdown.** Your "brain" is a folder of notes you own, version, and sync however you like. Obsidian is an optional viewer, not a requirement.
 
 ## Quick start
@@ -42,13 +42,14 @@ Full walkthrough: **[docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)**.
 
 ## The four roles
 
-Every role enables **all 8 agents**. What changes is the **role-lens** (set in your `config.md`) — the emphasis, vocabulary, and what Cortex leads with.
+Every role enables **all 12 agents**. What changes is the **role-lens** (set in your `config.md`) — the emphasis, vocabulary, and what Cortex leads with.
 
 | Role id | Title | Lens leads with |
 | ------- | ----- | --------------- |
 | `anchor` | Anchor (Tech Lead) | Priorities, sprint health, blockers, technical decisions |
 | `people-manager` | People Manager (Supervisor / Project Manager) | Team health, 1:1s, growth/performance, project & delivery status |
 | `engineering-manager` | Engineering Manager (Scrum Master) | Sprint health, ceremonies, impediments, velocity, capacity |
+| `founder-maker` | Founder / Maker (Apps & Tools) | Shipping priorities, then marketing and growth |
 | `product-manager` | Product Manager (Products & Roadmaps) | Roadmap, product priorities, milestones, stakeholders, risks |
 
 ## What's in the box

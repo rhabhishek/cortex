@@ -15,7 +15,7 @@ Pick the one that matches what you spend most of your day on:
 | Scrum master facilitating ceremonies and clearing impediments | `engineering-manager` |
 | Product owner driving roadmap, milestones, and stakeholders | `product-manager` |
 
-All four enable the **same 8 agents** — the role only sets the **lens** (what Cortex leads with and the vocabulary it uses). You can change it later by editing the **Role lens** section of `config.md`, or re-scaffolding with a different `--role`.
+All four enable the **same 12 agents** — the role only sets the **lens** (what Cortex leads with and the vocabulary it uses). You can change it later by editing the **Role lens** section of `config.md`, or re-scaffolding with a different `--role`.
 
 ### Do I need Obsidian?
 

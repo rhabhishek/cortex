@@ -44,7 +44,7 @@ You can also just *talk* to `cortex` in plain language — the prompts are conve
 
 ## How the role-lens changes behavior
 
-Every role enables the same 8 agents. The **role-lens** (defined in `profiles.json`, baked into your `config.md`) changes what Cortex *leads with* and the vocabulary it uses. Same `/daily-brief`, different framing:
+Every role enables the same 12 agents. The **role-lens** (defined in `profiles.json`, baked into your `config.md`) changes what Cortex *leads with* and the vocabulary it uses. Same `/daily-brief`, different framing:
 
 | You run `/daily-brief` as a… | …and Cortex leads with |
 | --------------------------- | ---------------------- |
