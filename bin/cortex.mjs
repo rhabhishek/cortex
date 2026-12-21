@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   adapterNames, planInstall, resolveVars, loadInstalledConfig, loadProfiles,
   leakCheck, writeFileSafe, unresolved, REPO_ROOT, STORE_DIR, VAULT_TEMPLATE_DIR, ensureDir,
-  findExampleFiles, today, addDays, toolBase,
+  findExampleFiles, today, addDays, toolBase, upsertBlock, removeBlock,
 } from '../lib/core.mjs';
 import { mergeMcp, mcpTargets } from '../lib/mcp.mjs';
 import { persistCredentials, shellProfilePath, IS_MAC, IS_WIN } from '../lib/secrets.mjs';
@@ -51,8 +51,15 @@ function doInstall(tools, flags) {
     const { base, actions, label } = planInstall(tool, { home, vars, hideSpecialists, resetTools });
     console.log(`■ ${tool} — ${label}`);
     const written = [];
+    const blocks = [];
     let warn = 0;
     for (const act of actions) {
+      if (act.type === 'block') {
+        const st = upsertBlock(act.path, act, { apply });
+        blocks.push({ path: act.path, begin: act.begin, end: act.end });
+        console.log(`   ${apply ? st.padEnd(9) : 'plan'}  ${path.relative(home, act.path)} (managed block)`);
+        continue;
+      }
       const rel = path.relative(home, act.path);
       const left = unresolved(act.content).filter((k) => !['VAULT_ROOT'].includes(k) || vars.VAULT_ROOT.startsWith('<'));
       if (left.length) { warn++; }
@@ -63,7 +70,7 @@ function doInstall(tools, flags) {
     if (apply) {
       ensureDir(base);
       fs.writeFileSync(path.join(base, '.cortex-manifest.json'),
-        JSON.stringify({ tool, role: vars.ROLE, installedAt: new Date().toISOString(), files: written }, null, 2));
+        JSON.stringify({ tool, role: vars.ROLE, installedAt: new Date().toISOString(), files: written, blocks }, null, 2));
     }
     console.log(`   ${actions.length} files${warn ? ` · ${warn} with unresolved placeholders (set --vault / run create-cortex)` : ''}\n`);
   }
@@ -76,8 +83,9 @@ function doUninstall(tools, flags) {
   for (const tool of tools) {
     const manifest = path.join(toolBase(tool, home), '.cortex-manifest.json');
     if (!fs.existsSync(manifest)) { console.log(`■ ${tool}: no manifest at ${manifest} — nothing to remove.`); continue; }
-    const { files } = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+    const { files, blocks = [] } = JSON.parse(fs.readFileSync(manifest, 'utf8'));
     console.log(`■ ${tool}: ${files.length} files`);
+    for (const b of blocks) console.log(`   ${removeBlock(b.path, b, { apply }).padEnd(9)} ${path.relative(home, b.path)} (managed block)`);
     for (const f of files) {
       const bak = f + '.cortex-bak';
       const restoring = fs.existsSync(bak);
